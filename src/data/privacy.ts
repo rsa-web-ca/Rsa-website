@@ -30,8 +30,8 @@ export const PRIVACY_PATH = "/privacy-policy";
 export const PRIVACY_TITLE = "Privacy Policy";
 
 export const PRIVACY_DESCRIPTION =
-  `How ${site.name}, Chartered Accountants, Bengaluru, collects, uses, stores, shares, retains and deletes personal data ` +
-  "across its client portal, document storage, email, invoicing, WhatsApp and website.";
+  `How ${site.name}, Chartered Accountants, Bengaluru, and its affiliates collect, use, store, share, retain and delete personal data ` +
+  "across their client portal, document storage, email, invoicing, WhatsApp and website.";
 
 const contact = `${site.email}, ${site.phone}`;
 
@@ -40,8 +40,8 @@ export const privacySections: PolicySection[] = [
     id: "about",
     heading: "1. About this policy",
     blocks: [
-      `This Privacy Policy explains how ${site.name}, Chartered Accountants ("the Firm", "we", "us" or "our"), ` +
-        `having its office at ${site.address}, collects, uses, shares, retains and deletes personal data.`,
+      `This Privacy Policy explains how ${site.name}, Chartered Accountants, and its affiliates, meaning the associated firms that practise from the same office and use the same systems ` +
+        `(together, "the Firm", "we", "us" or "our"), having their office at ${site.address}, collect, use, store, share, retain and delete personal data.`,
       "It applies to personal data that we process through:",
       {
         list: [
@@ -52,7 +52,7 @@ export const privacySections: PolicySection[] = [
           "documents, telephone calls and other communication exchanged with us in the course of an engagement or an application to work with us.",
         ],
       },
-      "We process personal data in accordance with the Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and the rules made under them, and our professional obligations as Chartered Accountants under the Chartered Accountants Act, 1949 and the Code of Ethics of the Institute of Chartered Accountants of India (ICAI). For the purposes of the Digital Personal Data Protection Act, 2023, the Firm is the Data Fiduciary for the personal data described in this policy.",
+      "We process personal data in accordance with the Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and the rules made under them, and our professional obligations as Chartered Accountants under the Chartered Accountants Act, 1949 and the Code of Ethics of the Institute of Chartered Accountants of India (ICAI). For the purposes of the Digital Personal Data Protection Act, 2023, the firm among them that you engage or deal with is the Data Fiduciary for your personal data described in this policy.",
     ],
   },
   {
@@ -210,7 +210,7 @@ export const privacySections: PolicySection[] = [
     id: "contact",
     heading: "12. Contact and grievances",
     blocks: [
-      `For any question, request or grievance about this policy or your personal data, please contact: ${site.name}, Chartered Accountants, ${site.address}. Email: ${site.email}. Phone: ${site.phone}.`,
+      `For any question, request or grievance about this policy or your personal data, please contact: ${site.name}, Chartered Accountants, and its affiliates, ${site.address}. Email: ${site.email}. Phone: ${site.phone}.`,
       "We will acknowledge your grievance and respond to it within the time required by law.",
     ],
   },
