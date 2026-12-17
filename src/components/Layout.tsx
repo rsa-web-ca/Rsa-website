@@ -6,9 +6,13 @@ import DisclaimerModal from "./DisclaimerModal";
 
 export default function Layout() {
   const location = useLocation();
+  // Matched the way the router matches it: any case, with or without a trailing slash.
+  const isPrivacyPolicy = location.pathname.replace(/\/+$/, "").toLowerCase() === "/privacy-policy";
   return (
     <div className="flex min-h-dvh flex-col">
-      <DisclaimerModal />
+      {/* The privacy policy is a legal notice that anyone, Meta's app reviewers included,
+          must be able to read without first answering the disclaimer. */}
+      {!isPrivacyPolicy && <DisclaimerModal />}
       <ScrollToTop />
       <Header />
       <main id="main" className="flex-1">

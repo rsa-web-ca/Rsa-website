@@ -124,6 +124,18 @@ Built-in blog features:
 - The latest post is surfaced in a **"From the blog"** section on the home page.
 - Tags are clickable everywhere and link to the filtered index.
 
+## Privacy policy
+
+`/privacy-policy` is the firm's privacy policy: how the CRM, document storage,
+email, invoicing, WhatsApp and this site handle personal data. Meta's review of
+the firm's WhatsApp Business app reads it. Its text lives in
+`src/data/privacy.ts`; change `PRIVACY_UPDATED` whenever the text changes. The
+React page renders it, and the build also writes `privacy-policy.html` with the
+policy already in the HTML, so the address answers `200` with the full text even
+to a reader that runs no JavaScript (GitHub Pages would otherwise answer it from
+`404.html` with a `404`). The disclaimer pop-up is not shown on this page, and
+`/privacy-policy#data-deletion` links straight to the deletion instructions.
+
 ## SEO
 
 - `usePageMeta` (`src/hooks/usePageMeta.ts`) sets a per-route title,

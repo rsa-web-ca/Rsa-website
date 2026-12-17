@@ -32,6 +32,7 @@ function OldBlogPost() {
   return <Navigate to={{ pathname: `/insights/${encodeURIComponent(slug)}`, search, hash }} replace />;
 }
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const ComplianceCalendar = lazy(() => import("./pages/ComplianceCalendar"));
 
 /** Holds the page's height while its code arrives, so the footer does not jump up. */
@@ -50,6 +51,9 @@ const router = createBrowserRouter([
       { path: "/blank", element: <Navigate to="/careers" replace /> },
       { path: "/contact", element: page(<Contact />) },
       { path: "/compliance-calendar", element: page(<ComplianceCalendar />) },
+      // The build also writes a static copy (privacy-policy.html, see vite.config.ts) so the
+      // address answers 200 with the full policy, which Meta's app review checks.
+      { path: "/privacy-policy", element: page(<PrivacyPolicy />) },
       // The Blog is now Insights. The old addresses keep working: shared links and search results point at them.
       { path: "/insights", element: page(<Blog />) },
       ...posts.map((p) => ({ path: `/insights/${p.slug}`, element: page(<BlogPost slug={p.slug} />) })),
