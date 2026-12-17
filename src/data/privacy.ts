@@ -149,7 +149,7 @@ export const privacySections: PolicySection[] = [
         list: [
           "the Website and the Client Portal are served only over encrypted connections (HTTPS), so data is encrypted while it travels between your device and our systems;",
           "the databases and document storage that hold our client records are encrypted at rest by our hosting and storage providers, and portal logins you give us for an engagement, and our staff's identity and bank details, get an extra layer of strong encryption in our own systems;",
-          "the password you use to sign in to our Client Portal is never stored in readable form, and no one at the Firm can see it; portal logins you give us (such as for the GST or income tax portals) can be seen only by our partners and the employees working on that assignment, only for that work, and each view is recorded;",
+          "the password you use to sign in to our Client Portal is never stored in readable form, and no one at the Firm can see it; portal logins you give us (such as for the GST or income tax portals) can be seen only by our partners and the employees working on that assignment, only for that work, and each view is recorded; they stay encrypted for as long as they are saved in our system, and when you or we remove or replace a login, the old one is deleted;",
           "access is role-based: each client sees only their own records, our employees can open only the assignments they work on, and administrative functions are limited to the partners and the persons they authorise;",
           "sign-ins and activity in the Client Portal are recorded, so that access to your data can be reviewed;",
           "our records are backed up regularly to secure storage that only the firm can access; and",
