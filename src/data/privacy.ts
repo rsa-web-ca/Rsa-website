@@ -142,9 +142,21 @@ export const privacySections: PolicySection[] = [
   },
   {
     id: "security",
-    heading: "7. How we protect information",
+    heading: "7. How we protect your data",
     blocks: [
-      "We follow reasonable security practices and procedures to protect personal data, including encrypted connections (HTTPS) for the Website and the Client Portal, authenticated sign-in, access limited to the persons who need it for their work, encryption of sensitive items such as identification details and portal credentials, regular backups, and a record of access to the Client Portal. No method of transmission or storage is completely secure, but we take care to protect your data and will notify you and the authorities of a personal data breach as the law requires.",
+      "We follow reasonable security practices and procedures to protect personal data. In particular:",
+      {
+        list: [
+          "the Website and the Client Portal are served only over encrypted connections (HTTPS), so data is encrypted while it travels between your device and our systems;",
+          "passwords for Client Portal accounts are handled by our sign-in provider and are never stored in readable form; we do not keep them in our own database and our staff cannot see them;",
+          "sensitive details such as PAN, Aadhaar and bank account numbers, and the login credentials we keep for government and other portals, are stored encrypted using strong, industry-standard encryption, and are decrypted only when an authorised person needs them for their work;",
+          "access is role-based: each client sees only their own records, our employees can open only the assignments they work on, and administrative functions are limited to the partners and the persons they authorise;",
+          "sign-ins and activity in the Client Portal are recorded, so that access to your data can be reviewed;",
+          "our records are backed up regularly to secure storage that only the firm can access; and",
+          "messages that reach our WhatsApp Business number are accepted only after we verify that they were sent through Meta.",
+        ],
+      },
+      "No method of transmission or storage is 100% secure, and we cannot guarantee absolute security. We review our safeguards as our systems change, and if a personal data breach occurs we will notify you and the Data Protection Board of India as the law requires.",
     ],
   },
   {
