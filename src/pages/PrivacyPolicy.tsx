@@ -35,11 +35,17 @@ export default function PrivacyPolicy() {
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return; // A malformed fragment such as "#%" names no section.
+    }
+    document.getElementById(id)?.scrollIntoView();
   }, [hash]);
   return (
     <>
-      <PageHeader title={PRIVACY_TITLE} lede="How we collect, use, share, keep and delete personal data, including messages sent to our WhatsApp Business number." />
+      <PageHeader title={PRIVACY_TITLE} lede="How we collect, use, store, share, keep and delete personal data: in our client portal, document storage, email, invoicing, WhatsApp and this website." />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
@@ -57,7 +63,7 @@ export default function PrivacyPolicy() {
               </ol>
             </div>
           </nav>
-          <article className="blog-prose lg:col-span-8 lg:col-start-5">
+          <article className="blog-prose max-w-prose lg:col-span-8 lg:col-start-5">
             <p className="lg:hidden">Last updated: {formatPolicyDate(PRIVACY_UPDATED)}</p>
             {privacySections.map((s) => (
               <section key={s.id} id={s.id} className="scroll-mt-28">

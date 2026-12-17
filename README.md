@@ -126,8 +126,9 @@ Built-in blog features:
 
 ## Privacy policy
 
-`/privacy-policy` is the firm's privacy policy, written for Meta's review of the
-firm's WhatsApp Business app as well as for clients. Its text lives in
+`/privacy-policy` is the firm's privacy policy: how the CRM, document storage,
+email, invoicing, WhatsApp and this site handle personal data. Meta's review of
+the firm's WhatsApp Business app reads it. Its text lives in
 `src/data/privacy.ts`; change `PRIVACY_UPDATED` whenever the text changes. The
 React page renders it, and the build also writes `privacy-policy.html` with the
 policy already in the HTML, so the address answers `200` with the full text even

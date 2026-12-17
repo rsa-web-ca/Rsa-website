@@ -30,8 +30,8 @@ export const PRIVACY_PATH = "/privacy-policy";
 export const PRIVACY_TITLE = "Privacy Policy";
 
 export const PRIVACY_DESCRIPTION =
-  `How ${site.name}, Chartered Accountants, Bengaluru, collects, uses, shares, retains and deletes personal data, ` +
-  "including messages received on its WhatsApp Business number.";
+  `How ${site.name}, Chartered Accountants, Bengaluru, collects, uses, stores, shares, retains and deletes personal data ` +
+  "across its client portal, document storage, email, invoicing, WhatsApp and website.";
 
 const contact = `${site.email}, ${site.phone}`;
 
@@ -47,8 +47,9 @@ export const privacySections: PolicySection[] = [
         list: [
           `our website, ${site.url.replace("https://", "")} (the "Website");`,
           `our client portal and practice management system, ${site.crmUrl.replace("https://", "")} (the "Client Portal");`,
+          "our document storage and backups, our email, and our invoicing and accounting records;",
           "our WhatsApp Business number, which is operated through Meta's WhatsApp Business Platform (Cloud API);",
-          "email, telephone and documents exchanged with us in the course of an engagement.",
+          "documents, telephone calls and other communication exchanged with us in the course of an engagement or an application to work with us.",
         ],
       },
       "We process personal data in accordance with the Digital Personal Data Protection Act, 2023, the Information Technology Act, 2000 and the rules made under them, and our professional obligations as Chartered Accountants under the Chartered Accountants Act, 1949 and the Code of Ethics of the Institute of Chartered Accountants of India (ICAI). For the purposes of the Digital Personal Data Protection Act, 2023, the Firm is the Data Fiduciary for the personal data described in this policy.",
@@ -62,13 +63,15 @@ export const privacySections: PolicySection[] = [
       {
         list: [
           "Identity and contact details: name, designation, organisation, postal address, email address and telephone or mobile number.",
-          "Engagement information: Permanent Account Number (PAN), GSTIN and other registration details, and the identification documents that law or our engagement requires us to obtain.",
+          "Engagement information: the services we render to you, the assignments and their status, and correspondence about them; Permanent Account Number (PAN), GSTIN and other registration details, and the identification documents that law or our engagement requires us to obtain.",
           "Financial and tax information: books of account, financial statements, tax returns, notices, assessment records, invoices and other documents that you provide or authorise us to obtain for the services we render to you.",
           "Credentials for government portals, such as the income-tax e-filing portal, where you choose to share them with us so that we can act on your behalf. These are stored in encrypted form.",
           "WhatsApp messages: when you message our WhatsApp Business number, your WhatsApp phone number, your WhatsApp profile name, the content and time of each message, and any documents, images or other files you send. Messages we send you from that number are recorded in the same way.",
-          "Email: the messages and attachments you send to our email addresses.",
+          "Email: the messages and attachments you send to our email addresses, and those we send you.",
+          "Billing information: invoices raised on you, the billing name, address and GSTIN on them, and the payments you make to us.",
           "Client Portal use: the email address you sign in with, and a record of each sign-in, each page opened and each file viewed, downloaded or uploaded, with the IP address and browser type used.",
           "Website forms: the details you enter in the enquiry form or a careers application, including any résumé or other information you choose to send.",
+          "Our team: for our partners, staff and articled assistants, the employment, attendance, leave and payroll records needed to employ them and to meet our obligations as an employer.",
         ],
       },
       "The Website does not use advertising or tracking cookies. It stores two small preferences in your own browser: your choice of light or dark theme, and the fact that you have read the disclaimer shown on your first visit. Fonts on the Website are loaded from Google Fonts, which receives your IP address when it delivers them.",
@@ -94,18 +97,21 @@ export const privacySections: PolicySection[] = [
     ],
   },
   {
-    id: "whatsapp",
-    heading: "4. WhatsApp messages",
+    id: "how-we-store",
+    heading: "4. How we store and manage information",
     blocks: [
-      "Our WhatsApp Business number is connected to Meta's WhatsApp Business Platform (Cloud API), provided by Meta Platforms, Inc. and its affiliates (\"Meta\"). When you message that number:",
+      "We keep client information in a small number of systems, each limited to the persons in the Firm who need it for their work:",
       {
         list: [
-          "your message passes through Meta's systems, which deliver it to us. Meta processes it on our behalf as a service provider under the WhatsApp Business terms, and WhatsApp's own terms and privacy policy apply to your use of WhatsApp;",
-          "we store the message, and any file attached to it, in our practice management system, linked to your client record. Files are saved in your client folder in our document storage, which is backed up;",
-          "only the partners and staff of the Firm who are authorised to see your client record and who work on your matters can read your messages;",
-          "we use the messages only for the purposes in section 3, and never for advertising or marketing.",
+          "Client Portal and practice management system: our own system, hosted on Cloudflare, holds client records, engagements and assignments, compliance due dates, service requests, invoices and payment records, and the messages described below. Sign-in is handled by Supabase. Clients see only their own records; our partners and staff see the records they need for the clients they work on.",
+          "Document storage: documents you send us or that we prepare for you are kept in a folder for your client record in our Google Drive storage, which is backed up regularly. Documents can be shared with you through the Client Portal.",
+          "Email: our mailboxes are hosted by Hostinger. Emails and attachments about an engagement may be filed in your client record and document folder.",
+          "Government portal records: where you authorise us, we retrieve your returns, notices and other records from portals such as the income-tax e-filing portal. These are visible to the Firm only, unless we choose to share a document with you.",
+          "Invoicing: invoices are prepared and recorded in the practice management system and form part of our books of account.",
+          "WhatsApp: messages to our WhatsApp Business number are handled as described in the next paragraph.",
         ],
       },
+      "Our WhatsApp Business number is connected to Meta's WhatsApp Business Platform (Cloud API), provided by Meta Platforms, Inc. and its affiliates (\"Meta\"). When you message that number, your message passes through Meta's systems, which deliver it to us; Meta processes it on our behalf as a service provider under the WhatsApp Business terms, and WhatsApp's own terms and privacy policy apply to your use of WhatsApp. We store the message, and any file attached to it, in the practice management system, linked to your client record, and save the files in your client folder in our document storage. Only the partners and staff of the Firm who are authorised to see your client record can read your messages. We use them only for the purposes in section 3, and never for advertising or marketing.",
       "If you would prefer not to correspond with us on WhatsApp, please tell us and we will use email or telephone instead. Deleting a message in the WhatsApp app removes it from your device only; to have the copy we hold deleted, please follow section 8.",
     ],
   },
@@ -130,7 +136,7 @@ export const privacySections: PolicySection[] = [
     id: "retention",
     heading: "6. How long we keep information",
     blocks: [
-      "We keep personal data, including WhatsApp messages and the files received with them, for as long as it is needed for the purpose for which it was collected and for the period for which the law and our professional obligations require us to retain records relating to an engagement, including under tax, company and other applicable laws and ICAI's standards on documentation. When that period ends, we delete the data or anonymise it so that it no longer identifies you.",
+      "We keep personal data, including documents, emails, invoices, WhatsApp messages and the files received with them, for as long as the engagement and the law require, which is usually 8 years. This reflects the periods for which tax, company and other applicable laws and ICAI's standards on documentation require records to be kept; a longer period applies where a proceeding, assessment or dispute about those records is still open. When that period ends, we delete the data or anonymise it so that it no longer identifies you.",
       "The record of Client Portal activity (sign-ins, pages opened and files viewed, downloaded or uploaded) is deleted after 180 days, and records of calculations made with the Client Portal's tools after 730 days. Enquiries and job applications that do not lead to an engagement or appointment are deleted when they are no longer needed.",
     ],
   },
@@ -145,12 +151,12 @@ export const privacySections: PolicySection[] = [
     id: "data-deletion",
     heading: "8. Requesting deletion of your data",
     blocks: [
-      "You may ask us to delete the personal data we hold about you, including the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
+      "You may ask us to delete the personal data we hold about you, including your documents, emails, Client Portal account and the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
       {
         list: [
           `email ${site.email} with the subject "Data deletion request", or call or message us on ${site.phone};`,
           "tell us your name and the email address or mobile number you used with us, so that we can find your records and confirm that the request comes from you;",
-          "if you wish, tell us which data you want deleted (for example, only your WhatsApp messages).",
+          "if you wish, tell us which data you want deleted (for example, only your WhatsApp messages, or everything we hold about you).",
         ],
       },
       "We will confirm receipt, verify the request and delete the data within 30 days, and we will tell you when it is done. We may keep data that the law or our professional obligations require us to retain, such as records relating to an engagement or a filing, until that obligation ends; if so, we will tell you what we are keeping and why, and we will not use it for any other purpose.",
