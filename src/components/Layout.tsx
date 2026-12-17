@@ -8,7 +8,9 @@ export default function Layout() {
   const location = useLocation();
   return (
     <div className="flex min-h-dvh flex-col">
-      <DisclaimerModal />
+      {/* The privacy policy is a legal notice that anyone, Meta's app reviewers included,
+          must be able to read without first answering the disclaimer. */}
+      {location.pathname !== "/privacy-policy" && <DisclaimerModal />}
       <ScrollToTop />
       <Header />
       <main id="main" className="flex-1">

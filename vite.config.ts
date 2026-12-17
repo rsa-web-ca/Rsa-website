@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs"
-import { join } from "node:path"
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { parsePost, byNewest } from './src/data/frontmatter.ts'
 import { services } from './src/data/services.ts'
 import { site } from './src/data/site.ts'
+import { PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_TITLE, privacyPolicyHtml } from './src/data/privacy.ts'
 
 // Escape the five XML predefined entities.
 function xml(s: string): string {
@@ -70,7 +71,7 @@ ${items}
       this.emitFile({ type: "asset", fileName: "feed.xml", source: feed })
 
       // --- Sitemap ---
-      const staticPaths = ["/", "/about", "/services", "/industries", "/careers", "/contact", "/insights"]
+      const staticPaths = ["/", "/about", "/services", "/industries", "/careers", "/contact", "/insights", PRIVACY_PATH]
       const servicePaths = services.map((s) => `/${s.slug}`)
       const urls: string[] = [...staticPaths, ...servicePaths].map(
         (path) => `  <url>\n    <loc>${site.url}${path === "/" ? "/" : path}</loc>\n  </url>`,
@@ -97,8 +98,50 @@ ${urls.join("\n")}
   }
 }
 
+/**
+ * Writes privacy-policy.html: the built index.html with the full policy already
+ * in it and its own title, description and canonical address.
+ *
+ * GitHub Pages answers a path it has no file for with 404.html and a 404
+ * status, so without this file /privacy-policy would reach the app with a 404
+ * and an empty page until the script ran. Meta's app review fetches the policy
+ * address and needs a 200 with the policy in the HTML. GitHub Pages (and
+ * Netlify) serve privacy-policy.html at /privacy-policy, so the address works
+ * with no trailing slash. In a browser the app then takes over the page as usual.
+ */
+function privacyPage(): Plugin {
+  let outDir = "dist"
+  return {
+    name: "rsa-privacy-page",
+    apply: "build",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const shell = readFileSync(join(outDir, "index.html"), "utf8")
+      const fullTitle = `${PRIVACY_TITLE} | ${site.name}`
+      const url = `${site.url}${PRIVACY_PATH}`
+      const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+      const replaceOnce = (html: string, re: RegExp, to: string) => {
+        if (!re.test(html)) throw new Error(`privacy-policy.html: index.html has no match for ${re}`)
+        // A function, so a "$" in the text is never read as a replacement pattern.
+        return html.replace(re, () => to)
+      }
+      let html = shell
+      html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, `<title>${xml(fullTitle)}</title>`)
+      html = replaceOnce(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${attr(PRIVACY_DESCRIPTION)}" />`)
+      html = replaceOnce(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
+      html = replaceOnce(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${attr(fullTitle)}" />`)
+      html = replaceOnce(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${attr(PRIVACY_DESCRIPTION)}" />`)
+      html = replaceOnce(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+      html = replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${privacyPolicyHtml()}</div>`)
+      writeFileSync(join(outDir, "privacy-policy.html"), html)
+    },
+  }
+}
+
 // https://vite.dev/config/
 // The base path defaults to "/"; CI overrides it with --base for GitHub Pages.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seoFiles()],
+  plugins: [react(), tailwindcss(), seoFiles(), privacyPage()],
 })

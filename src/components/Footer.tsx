@@ -104,6 +104,10 @@ export default function Footer() {
           </p>
           <p className="md:text-right">
             &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+            <br />
+            <Link to="/privacy-policy" className="transition-colors duration-200 hover:text-white hover:underline underline-offset-4">
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>
