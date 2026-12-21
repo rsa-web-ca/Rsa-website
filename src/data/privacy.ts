@@ -22,8 +22,8 @@ export interface PolicySection {
   blocks: PolicyBlock[];
 }
 
-/** ISO date the policy was last changed; shown as "December 17, 2026". */
-export const PRIVACY_UPDATED = "2026-12-17";
+/** ISO date the policy was last changed; shown as "December 21, 2026". */
+export const PRIVACY_UPDATED = "2026-12-21";
 
 export const PRIVACY_PATH = "/privacy-policy";
 
@@ -70,6 +70,7 @@ export const privacySections: PolicySection[] = [
           "Email: the messages and attachments you send to our email addresses, and those we send you.",
           "Billing information: invoices raised on you, the billing name, address and GSTIN on them, and the payments you make to us.",
           "Client Portal use: the email address you sign in with, and a record of each sign-in, each page opened and each file viewed, downloaded or uploaded, with the IP address and browser type used.",
+          "Client Portal analytics: while you use the Client Portal, our analytics service (see section 5) records the pages you open, the buttons and links you click, errors that occur in the page, your IP address, your browser and device type, and recordings of your visit that show the layout of each page and where you clicked. The text shown on the page, everything you type into it, and the text and labels of the items you click are masked in your browser before these records are sent, so the recordings and click records do not show their content. When you are signed in, these records are linked to your email address, your name and whether you are a client or a member of our team. Pages you open without signing in, such as an upload link we send you, are recorded without your name, and the part of the link that gives access to the folder is removed before it is sent. To tell visits apart, the analytics service keeps an identifier for your browser in a cookie and in your browser's local storage.",
           "Website forms: the details you enter in the enquiry form or a careers application, including any résumé or other information you choose to send.",
           "Our team: for our partners, staff and articled assistants, the employment, attendance, leave and payroll records needed to employ them and to meet our obligations as an employer.",
         ],
@@ -90,10 +91,11 @@ export const privacySections: PolicySection[] = [
           "to raise invoices, record payments and maintain our accounts;",
           "to comply with our legal, regulatory and professional obligations, including record-keeping, peer review and quality review requirements;",
           "to keep the Client Portal and our systems secure, to give access only to authorised persons and to investigate misuse;",
+          "to understand how the Client Portal is used, so that we can find and fix errors and make it easier to use;",
           "to respond to enquiries and to consider applications for employment or articleship.",
         ],
       },
-      "We do not sell personal data. We do not use personal data, including WhatsApp messages, for advertising, and we do not send promotional messages on WhatsApp. Where our processing is based on your consent, you may withdraw that consent at any time as described in section 9; withdrawal does not affect processing already carried out.",
+      "We do not sell personal data. We do not use personal data, including WhatsApp messages and Client Portal analytics, for advertising, and we do not send promotional messages on WhatsApp. Where our processing is based on your consent, you may withdraw that consent at any time as described in section 9; withdrawal does not affect processing already carried out.",
     ],
   },
   {
@@ -122,7 +124,7 @@ export const privacySections: PolicySection[] = [
       "We share personal data only as follows:",
       {
         list: [
-          "With service providers that process data on our behalf and under our instructions: Cloudflare (hosting of the Client Portal and its database), Supabase (sign-in to the Client Portal), Google (document storage and backups in Google Drive, and fonts for the Website), Hostinger (email), Meta (WhatsApp messaging) and FormSubmit (delivery of Website form submissions to our email). Where a feature of the Client Portal uses an artificial intelligence service to read a document, the document is sent to that service only for that purpose.",
+          "With service providers that process data on our behalf and under our instructions: Cloudflare (hosting of the Client Portal and its database), Supabase (sign-in to the Client Portal), Google (document storage and backups in Google Drive, and fonts for the Website), Hostinger (email), Meta (WhatsApp messaging), PostHog (analytics for the Client Portal, held in its United States data centre) and FormSubmit (delivery of Website form submissions to our email). Where a feature of the Client Portal uses an artificial intelligence service to read a document, the document is sent to that service only for that purpose.",
           "With government departments, regulators and their portals, such as the Income Tax Department, the GST Network and the Ministry of Corporate Affairs, when we make filings or correspond on your behalf in the course of your engagement.",
           "With the Institute of Chartered Accountants of India, including its peer review and quality review bodies, which may inspect our working papers as part of their oversight of the profession.",
           "With courts, tribunals, law enforcement or other authorities where we are required to do so by law.",
@@ -137,7 +139,7 @@ export const privacySections: PolicySection[] = [
     heading: "6. How long we keep information",
     blocks: [
       "We keep personal data, including documents, emails, invoices, WhatsApp messages and the files received with them, for as long as the engagement and the law require, which is usually 8 years. This reflects the periods for which tax, company and other applicable laws and ICAI's standards on documentation require records to be kept; a longer period applies where a proceeding, assessment or dispute about those records is still open. When that period ends, we delete the data or anonymise it so that it no longer identifies you.",
-      "The record of Client Portal activity (sign-ins, pages opened and files viewed, downloaded or uploaded) is deleted after 180 days, and records of calculations made with the Client Portal's tools after 730 days. Enquiries and job applications that do not lead to an engagement or appointment are deleted when they are no longer needed.",
+      "The record of Client Portal activity kept in our own system (sign-ins, pages opened and files viewed, downloaded or uploaded) is deleted after 180 days, and records of calculations made with the Client Portal's tools after 730 days. Enquiries and job applications that do not lead to an engagement or appointment are deleted when they are no longer needed.",
     ],
   },
   {
@@ -163,7 +165,7 @@ export const privacySections: PolicySection[] = [
     id: "data-deletion",
     heading: "8. Requesting deletion of your data",
     blocks: [
-      "You may ask us to delete the personal data we hold about you, including your documents, emails, Client Portal account and the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
+      "You may ask us to delete the personal data we hold about you, including your documents, emails, Client Portal account, the Client Portal analytics linked to your account, and the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
       {
         list: [
           `email ${site.email} with the subject "Data deletion request", or call or message us on ${site.phone};`,
