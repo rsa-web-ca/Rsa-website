@@ -70,7 +70,7 @@ export const privacySections: PolicySection[] = [
           "Email: the messages and attachments you send to our email addresses, and those we send you.",
           "Billing information: invoices raised on you, the billing name, address and GSTIN on them, and the payments you make to us.",
           "Client Portal use: the email address you sign in with, and a record of each sign-in, each page opened and each file viewed, downloaded or uploaded, with the IP address and browser type used.",
-          "Client Portal analytics: while you use the Client Portal, our analytics service (see section 5) records the pages you open, the buttons and links you click, errors that occur in the page, your IP address, your browser and device type, and recordings of your visit that show the layout of each page and where you clicked. The text shown on the page, everything you type into it, and the text and labels of the items you click are masked in your browser before these records are sent, so the recordings and click records do not show their content. When you are signed in, these records are linked to your email address, your name and whether you are a client or a member of our team. Pages you open without signing in, such as an upload link we send you, are recorded without your name, and the part of the link that gives access to the folder is removed before it is sent. To tell visits apart, the analytics service keeps an identifier for your browser in a cookie and in your browser's local storage.",
+          "Client Portal analytics: to see how the Client Portal is used, our analytics service (see section 5) counts the pages opened, clicks, completed actions such as a file uploaded or an invoice raised, and errors in the page, and may record visits to show the layout of each page and where people clicked. These records carry only the page's address, without any search or link details in it, and whether the visitor is a client or a member of our team. They are not linked to your name, email address, account or any other identifier of yours: the analytics service keeps no identifier in your browser, and we have set it not to keep your IP address or work out your location from it. The text shown on the page, everything typed into it, the labels of what is clicked, and images, videos and documents on the page are masked or blocked in your browser before anything is sent.",
           "Website forms: the details you enter in the enquiry form or a careers application, including any résumé or other information you choose to send.",
           "Our team: for our partners, staff and articled assistants, the employment, attendance, leave and payroll records needed to employ them and to meet our obligations as an employer.",
         ],
@@ -165,7 +165,7 @@ export const privacySections: PolicySection[] = [
     id: "data-deletion",
     heading: "8. Requesting deletion of your data",
     blocks: [
-      "You may ask us to delete the personal data we hold about you, including your documents, emails, Client Portal account, the Client Portal analytics linked to your account, and the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
+      "You may ask us to delete the personal data we hold about you, including your documents, emails, Client Portal account and the WhatsApp messages and files you have sent to our WhatsApp Business number. To do so:",
       {
         list: [
           `email ${site.email} with the subject "Data deletion request", or call or message us on ${site.phone};`,
